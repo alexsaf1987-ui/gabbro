@@ -1,0 +1,70 @@
+# CI: единый прогон `make ci` = `make verify` + `make e2e` (TASK-294, D-056).
+#
+# Статус: ЗАГОТОВКА. У репозитория пока нет remote `origin` — workflow не запускается,
+# пока remote не появится на GitHub. Локальный эквивалент — `make ci` в WSL.
+#
+# Секреты: не используются (нет обращений к секретам GitHub Actions). Тестовый пароль e2e (`e2e-password-123`) не секрет
+# и задаётся в scripts/ci/ci.sh → e2e/scripts/run-e2e.sh. `.env` в CI отсутствует — берутся
+# dev-дефолты Makefile (DATABASE_URL на localhost:5433 внутри job).
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: make ci (verify + e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Go (версия из backend/go.mod)
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # plan-check требует установленные git-хуки (D-027); на раннере их нет — ставим штатно.
+      - name: Git-хуки (make hooks)
+        run: make hooks
+
+      # Системные библиотеки Chromium для Playwright (e2e). Браузер ставит run-e2e.sh.
+      - name: "Playwright — системные зависимости Chromium"
+        working-directory: e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install-deps chromium
+
+      - name: make ci
+        run: make ci
+
+      - name: Отчёт тайминга (tmp/ci)
+        if: always()
+        run: cat tmp/ci/ci-summary.txt || true
+
+      - name: Артефакт e2e (при падении)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+          if-no-files-found: ignore
+          retention-days: 7

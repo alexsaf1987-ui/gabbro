@@ -1,0 +1,25 @@
+# secrets
+.env
+*.local
+
+# node
+node_modules/
+dist/
+coverage/
+
+# go
+backend/bin/
+
+# logs & tmp
+*.log
+tmp/
+
+# os/editor
+.DS_Store
+Thumbs.db
+
+# e2e artifacts
+e2e/test-results/
+e2e/playwright-report/
+# runtime uploads (TASK-071/082, D-018)
+uploads/

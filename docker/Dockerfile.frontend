@@ -1,0 +1,12 @@
+# Frontend (dev) — Vite dev server; prod-статику собирает docker/Dockerfile.backend (D-002).
+FROM node:24-alpine
+
+WORKDIR /app
+
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+
+COPY frontend/ ./
+
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

@@ -1,0 +1,29 @@
+title = "Gabbro secret scan config (TASK-290, D-056)"
+
+# Расширяем дефолтные правила gitleaks (их ослаблять нельзя — только точные исключения ниже).
+[extend]
+useDefault = true
+
+# Артефакты сборки/зависимостей/временных файлов: не исходники, в git не коммитятся.
+# Исключаются из сканирования рабочего дерева, чтобы не давать шум (frontend/dist, node_modules).
+[[allowlists]]
+description = "Артефакты сборки, зависимости и временные файлы (не исходники)"
+paths = [
+  '''(^|/)frontend/dist/''',
+  '''(^|/)frontend/node_modules/''',
+  '''(^|/)backend/bin/''',
+  '''(^|/)e2e/test-results/''',
+  '''(^|/)e2e/playwright-report/''',
+  '''(^|/)tmp/''',
+  '''(^|/)\.git/''',
+]
+
+# Точное ложное срабатывание: ключ localStorage (не секрет).
+# generic-api-key ловит строку по энтропии; значение — публичный ключ хранилища браузера.
+[[allowlists]]
+description = "Ложное срабатывание generic-api-key: ключи localStorage (TASK-290)"
+regexTarget = "secret"
+regexes = [
+  '''^gabbro\.delivery\.v1$''',
+  '''^gabbro\.cart\.v1$''',
+]

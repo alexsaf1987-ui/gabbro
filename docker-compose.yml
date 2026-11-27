@@ -1,0 +1,55 @@
+name: gabbro
+
+# Dev-стек (§36): postgres + backend (Go) + frontend (Vite dev server).
+# Прод-вариант — docker-compose.prod.yml (D-002: 2 контейнера).
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gabbro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gabbro}
+      POSTGRES_DB: ${POSTGRES_DB:-gabbro}
+    ports:
+      # 5433 на хосте: 5432 может быть занят другим Postgres (внутри compose — всегда 5432).
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      SERVER_PORT: "8080"
+      DATABASE_URL: postgres://${POSTGRES_USER:-gabbro}:${POSTGRES_PASSWORD:-gabbro}@postgres:5432/${POSTGRES_DB:-gabbro}?sslmode=disable
+      # В dev статику отдаёт Vite, не Go.
+      STATIC_DIR: ""
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    environment:
+      VITE_PROXY_TARGET: http://backend:8080
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

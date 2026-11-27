@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КАРЕЛДИАБАЗ | Плитка и брусчатка из карельского габбро-диабаза</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stone: {
+              950: '#0a0b0d',
+              900: '#121417',
+              850: '#181b20',
+              800: '#21252d',
+              700: '#323742',
+              600: '#484e5c'
+            },
+            bronze: {
+              400: '#dfc199',
+              500: '#c5a880',
+              600: '#a3845c',
+              700: '#755c3c'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Space Grotesk', 'monospace'],
+            serif: ['Cinzel', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Stone grain noise simulation */
+    .stone-noise {
+      background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    
+    .stone-gradient {
+      background: radial-gradient(circle at 50% 20%, rgba(197, 168, 128, 0.08) 0%, transparent 60%),
+                  linear-gradient(180deg, #101215 0%, #090a0c 100%);
+    }
+
+    .bronze-glow {
+      box-shadow: 0 0 35px -8px rgba(197, 168, 128, 0.25);
+    }
+
+    .border-glow:hover {
+      border-color: rgba(197, 168, 128, 0.5);
+      box-shadow: 0 0 25px -5px rgba(197, 168, 128, 0.15);
+    }
+
+    /* Custom range slider styling */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: #21252d;
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #c5a880;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(197, 168, 128, 0.6);
+      transition: transform 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body class="bg-stone-950 text-gray-200 font-sans antialiased stone-noise selection:bg-bronze-500 selection:text-stone-950">
+
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-stone-950/85 border-b border-stone-800/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-sm bg-gradient-to-br from-stone-700 via-stone-800 to-stone-900 border border-bronze-500/40 flex items-center justify-center shadow-inner group-hover:border-bronze-400 transition-colors">
+          <svg class="w-6 h-6 text-bronze-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 2 2 8.5 12 15 22 8.5 12 2"></polygon>
+            <polygon points="2 15.5 12 22 22 15.5 12 9 2 15.5"></polygon>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xl font-bold tracking-wider text-white flex items-center font-mono">
+            КАРЕЛ<span class="text-bronze-400">ДИАБАЗ</span>
+          </div>
+          <div class="text-[10px] text-gray-400 tracking-widest uppercase font-medium">Карельский карьер &bull; ГОСТ 32018</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+        <a href="#catalog" class="hover:text-bronze-400 transition-colors">Каталог</a>
+        <a href="#finishes" class="hover:text-bronze-400 transition-colors">Фактуры</a>
+        <a href="#calculator" class="hover:text-bronze-400 transition-colors">Калькулятор веса и сметы</a>
+        <a href="#comparison" class="hover:text-bronze-400 transition-colors">Преимущества</a>
+        <a href="#projects" class="hover:text-bronze-400 transition-colors">Объекты</a>
+      </nav>
+
+      <!-- Right Action CTA -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden lg:block text-right">
+          <div class="text-xs text-gray-400">Отдел прямых поставок:</div>
+          <a href="tel:+78005553535" class="text-sm font-bold text-white tracking-wide hover:text-bronze-400 font-mono">8 (800) 707-42-88</a>
+        </div>
+        <button onclick="openSampleModal()" class="relative px-5 py-2.5 rounded text-xs uppercase tracking-wider font-bold bg-stone-900 border border-bronze-500/60 text-bronze-400 hover:bg-bronze-500 hover:text-stone-950 transition-all duration-200">
+          Заказ образцов
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative pt-32 pb-24 md:pt-44 md:pb-36 overflow-hidden stone-gradient border-b border-stone-800">
+    <!-- Decorative background elements -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none">
+      <div class="absolute top-1/4 left-10 w-96 h-96 bg-bronze-500/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-10 w-80 h-80 bg-stone-700/40 rounded-full blur-2xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-8">
+          <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-stone-900 border border-stone-700 text-bronze-400 text-xs font-mono uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Прямые поставки из Петрозаводска</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+            Мощение из природного <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 via-bronze-400 to-amber-200">
+              карельского габбро-диабаза
+            </span>
+          </h1>
+
+          <p class="text-lg text-gray-300 max-w-2xl font-normal leading-relaxed">
+            Полнопиленая, колотая брусчатка и плиты мощения наивысшей категории прочности. Черный эталон благоустройства городских пространств, набережных и элитных резиденций с жизненным циклом более 500 лет.
+          </p>
+
+          <!-- Action buttons -->
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#calculator" class="px-7 py-4 rounded font-semibold text-stone-950 bg-gradient-to-r from-bronze-400 to-bronze-500 hover:brightness-110 bronze-glow transition-all flex items-center space-x-3 text-sm uppercase tracking-wider">
+              <span>Рассчитать смету с доставкой</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <a href="#catalog" class="px-6 py-4 rounded font-semibold text-gray-200 bg-stone-900/90 border border-stone-700 hover:border-gray-500 hover:bg-stone-800 transition-all text-sm uppercase tracking-wider">
+              Смотреть продукцию ГОСТ
+            </a>
+          </div>
+
+          <!-- Feature badges grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-stone-800/80">
+            <div class="p-3 bg-stone-900/60 rounded border border-stone-800">
+              <div class="text-xl font-bold font-mono text-white">300 МПа</div>
+              <div class="text-xs text-gray-400 mt-0.5">Предел прочности на сжатие</div>
+            </div>
+            <div class="p-3 bg-stone-900/60 rounded border border-stone-800">
+              <div class="text-xl font-bold font-mono text-bronze-400">F300+</div>
+              <div class="text-xs text-gray-400 mt-0.5">Морозостойкость циклов</div>
+            </div>
+            <div class="p-3 bg-stone-900/60 rounded border border-stone-800">
+              <div class="text-xl font-bold font-mono text-white">0.08%</div>
+              <div class="text-xs text-gray-400 mt-0.5">Влагопоглощение (не разрушается)</div>
+            </div>
+            <div class="p-3 bg-stone-900/60 rounded border border-stone-800">
+              <div class="text-xl font-bold font-mono text-bronze-400">1 класс</div>
+              <div class="text-xs text-gray-400 mt-0.5">Радиационной безопасности</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero visual: 3D-styled interactive stone slab showcase -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md bg-gradient-to-b from-stone-850 to-stone-900 p-6 rounded-xl border border-stone-700/70 shadow-2xl">
+            <div class="absolute -top-3 -right-3 bg-bronze-500 text-stone-950 font-mono text-xs px-3 py-1 font-bold rounded shadow uppercase">
+              100% Оригинал Карелия
+            </div>
+
+            <div class="relative w-full aspect-square rounded-lg overflow-hidden border border-stone-700 bg-stone-950 group">
+              <!-- Rendered realistic texture layer -->
+              <div id="heroTexturePreview" class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                   style="background-image: radial-gradient(circle, #2b2e36 0%, #15171a 75%, #0d0e10 100%);">
+                
+                <!-- Realistic stone vein simulation using SVG filters -->
+                <svg class="w-full h-full opacity-65 mix-blend-overlay" xmlns="http://www.w3.org/2000/svg">
+                  <filter id="graniteNoise">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch"/>
+                    <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0"/>
+                  </filter>
+                  <rect width="100%" height="100%" filter="url(#graniteNoise)" fill="#1c2026"/>
+                </svg>
+
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-black/30"></div>
+                
+                <div class="absolute bottom-4 left-4 right-4 bg-stone-900/90 backdrop-blur-md p-4 rounded border border-stone-700">
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <span class="text-xs font-mono text-bronze-400 uppercase tracking-wider">Макротекстура</span>
+                      <h4 class="text-sm font-bold text-white">Габбро-диабаз Термо</h4>
+                    </div>
+                    <span class="text-[11px] px-2 py-1 bg-stone-800 rounded text-gray-300 font-mono">Шероховатость R12</span>
+                  </div>
+                  <p class="text-xs text-gray-400 mt-1">Огневая обработка высокой температурой исключает скольжение зимой и во время дождя.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Material technical chip -->
+            <div class="mt-4 flex items-center justify-between text-xs text-gray-400 font-mono px-1">
+              <span>Плотность: 3070 кг/м³</span>
+              <span>Цвет: Глубокий черный</span>
+              <span>Истираемость: 0.07 г/см²</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="py-24 bg-stone-900/60 border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-xs font-mono tracking-widest text-bronze-400 uppercase block mb-2">// Номенклатура карьера</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Каталог брусчатки и плит</h2>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filterTabs">
+          <button onclick="filterProducts('all')" class="catalog-tab active-tab px-4 py-2 text-xs font-semibold uppercase rounded bg-bronze-500 text-stone-950 transition">Все изделия</button>
+          <button onclick="filterProducts('paving')" class="catalog-tab px-4 py-2 text-xs font-semibold uppercase rounded bg-stone-800 text-gray-300 hover:bg-stone-700 transition">Брусчатка пиленая</button>
+          <button onclick="filterProducts('hewn')" class="catalog-tab px-4 py-2 text-xs font-semibold uppercase rounded bg-stone-800 text-gray-300 hover:bg-stone-700 transition">Колотая</button>
+          <button onclick="filterProducts('slabs')" class="catalog-tab px-4 py-2 text-xs font-semibold uppercase rounded bg-stone-800 text-gray-300 hover:bg-stone-700 transition">Плиты мощения</button>
+          <button onclick="filterProducts('curb')" class="catalog-tab px-4 py-2 text-xs font-semibold uppercase rounded bg-stone-800 text-gray-300 hover:bg-stone-700 transition">Бордюры ГП</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Product 1 -->
+        <div class="product-item paving bg-stone-850 rounded-lg border border-stone-700/80 overflow-hidden flex flex-col justify-between border-glow transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-[11px] font-mono uppercase px-2.5 py-1 rounded bg-stone-900 text-bronze-400 border border-stone-700">Полнопиленая</span>
+              <span class="text-xs text-gray-400 font-mono">Арт. ГД-100</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Брусчатка 100×100×50 мм</h3>
+            <p class="text-xs text-gray-400 mb-4">Термообработанный верх с фаской 5 мм. Идеально ровные швы (2 мм) для мощения парадных зон, тротуаров и парковых аллей.</p>
+            
+            <div class="space-y-2 py-3 border-y border-stone-800 text-xs font-mono">
+              <div class="flex justify-between text-gray-400">
+                <span>Размеры (Д×Ш×В):</span>
+                <span class="text-gray-200">100 × 100 × 50 мм</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Расход на 1 м²:</span>
+                <span class="text-gray-200">100 шт.</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Вес 1 м²:</span>
+                <span class="text-gray-200">~150 кг</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-stone-900/80 border-t border-stone-800 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase text-gray-400 font-mono">Опт от 50 м²</div>
+              <div class="text-xl font-bold text-white font-mono">4 850 ₽ <span class="text-xs text-gray-400">/ м²</span></div>
+            </div>
+            <button onclick="addToCalculatorEstimate(100, 50, 4850, 'Брусчатка 100×100×50 мм')" class="px-4 py-2 rounded bg-stone-800 hover:bg-bronze-500 hover:text-stone-950 text-xs font-bold text-bronze-400 transition-colors uppercase">
+              В расчет
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-item paving bg-stone-850 rounded-lg border border-stone-700/80 overflow-hidden flex flex-col justify-between border-glow transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-[11px] font-mono uppercase px-2.5 py-1 rounded bg-stone-900 text-bronze-400 border border-stone-700">Полнопиленая</span>
+              <span class="text-xs text-gray-400 font-mono">Арт. ГД-200</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Брусчатка 200×100×60 мм</h3>
+            <p class="text-xs text-gray-400 mb-4">Классический формат кирпича. Высокая несущая способность — подходит под заезд легкового и среднетоннажного транспорта.</p>
+            
+            <div class="space-y-2 py-3 border-y border-stone-800 text-xs font-mono">
+              <div class="flex justify-between text-gray-400">
+                <span>Размеры (Д×Ш×В):</span>
+                <span class="text-gray-200">200 × 100 × 60 мм</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Расход на 1 м²:</span>
+                <span class="text-gray-200">50 шт.</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Вес 1 м²:</span>
+                <span class="text-gray-200">~185 кг</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-stone-900/80 border-t border-stone-800 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase text-gray-400 font-mono">Опт от 50 м²</div>
+              <div class="text-xl font-bold text-white font-mono">5 400 ₽ <span class="text-xs text-gray-400">/ м²</span></div>
+            </div>
+            <button onclick="addToCalculatorEstimate(200, 60, 5400, 'Брусчатка 200×100×60 мм')" class="px-4 py-2 rounded bg-stone-800 hover:bg-bronze-500 hover:text-stone-950 text-xs font-bold text-bronze-400 transition-colors uppercase">
+              В расчет
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-item slabs bg-stone-850 rounded-lg border border-stone-700/80 overflow-hidden flex flex-col justify-between border-glow transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-[11px] font-mono uppercase px-2.5 py-1 rounded bg-stone-900 text-bronze-400 border border-stone-700">Крупный формат</span>
+              <span class="text-xs text-gray-400 font-mono">Арт. ПМ-600</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Плита мощения 600×300×50 мм</h3>
+            <p class="text-xs text-gray-400 mb-4">Крупноформатные плиты для современных архитектурных ансамблей. Минимальное количество швов и непревзойденный монолитный вид.</p>
+            
+            <div class="space-y-2 py-3 border-y border-stone-800 text-xs font-mono">
+              <div class="flex justify-between text-gray-400">
+                <span>Размеры (Д×Ш×В):</span>
+                <span class="text-gray-200">600 × 300 × 50 мм</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Расход на 1 м²:</span>
+                <span class="text-gray-200">5.55 шт.</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Вес 1 м²:</span>
+                <span class="text-gray-200">~155 кг</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-stone-900/80 border-t border-stone-800 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase text-gray-400 font-mono">Опт от 50 м²</div>
+              <div class="text-xl font-bold text-white font-mono">6 200 ₽ <span class="text-xs text-gray-400">/ м²</span></div>
+            </div>
+            <button onclick="addToCalculatorEstimate(600, 50, 6200, 'Плита 600×300×50 мм')" class="px-4 py-2 rounded bg-stone-800 hover:bg-bronze-500 hover:text-stone-950 text-xs font-bold text-bronze-400 transition-colors uppercase">
+              В расчет
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-item hewn bg-stone-850 rounded-lg border border-stone-700/80 overflow-hidden flex flex-col justify-between border-glow transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-[11px] font-mono uppercase px-2.5 py-1 rounded bg-stone-900 text-bronze-400 border border-stone-700">Колотая фактура</span>
+              <span class="text-xs text-gray-400 font-mono">Арт. БК-100</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Брусчатка колотая 100×100×100</h3>
+            <p class="text-xs text-gray-400 mb-4">Аутентичный исторический рельеф «брусчатая мостовая». Все стороны со сколом («скала»). Идеально для садов и исторических реконструкций.</p>
+            
+            <div class="space-y-2 py-3 border-y border-stone-800 text-xs font-mono">
+              <div class="flex justify-between text-gray-400">
+                <span>Размеры (Д×Ш×В):</span>
+                <span class="text-gray-200">100 × 100 × 100 мм</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Вес 1 м²:</span>
+                <span class="text-gray-200">~220 кг</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Нагрузка:</span>
+                <span class="text-emerald-400 font-bold">Сверхтяжелая (фуры)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-stone-900/80 border-t border-stone-800 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase text-gray-400 font-mono">Опт от 50 м²</div>
+              <div class="text-xl font-bold text-white font-mono">3 450 ₽ <span class="text-xs text-gray-400">/ м²</span></div>
+            </div>
+            <button onclick="addToCalculatorEstimate(100, 100, 3450, 'Колотая 100×100×100 мм')" class="px-4 py-2 rounded bg-stone-800 hover:bg-bronze-500 hover:text-stone-950 text-xs font-bold text-bronze-400 transition-colors uppercase">
+              В расчет
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-item hewn bg-stone-850 rounded-lg border border-stone-700/80 overflow-hidden flex flex-col justify-between border-glow transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-[11px] font-mono uppercase px-2.5 py-1 rounded bg-stone-900 text-bronze-400 border border-stone-700">Пилено-колотая</span>
+              <span class="text-xs text-gray-400 font-mono">Арт. ПК-100</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Пилено-колотая «Карандаш»</h3>
+            <p class="text-xs text-gray-400 mb-4">Периметр пиленый для плотной укладки со швом 3-5 мм, верх и низ колотые. Оптимальный компромисс между удобством ходьбы и рельефом.</p>
+            
+            <div class="space-y-2 py-3 border-y border-stone-800 text-xs font-mono">
+              <div class="flex justify-between text-gray-400">
+                <span>Размеры (Д×Ш×В):</span>
+                <span class="text-gray-200">100 × 100 × 60 мм</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Вес 1 м²:</span>
+                <span class="text-gray-200">~180 кг</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Шов при укладке:</span>
+                <span class="text-gray-200">3 - 5 мм</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-stone-900/80 border-t border-stone-800 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase text-gray-400 font-mono">Опт от 50 м²</div>
+              <div class="text-xl font-bold text-white font-mono">4 200 ₽ <span class="text-xs text-gray-400">/ м²</span></div>
+            </div>
+            <button onclick="addToCalculatorEstimate(100, 60, 4200, 'Пилено-колотая 100×100×60')" class="px-4 py-2 rounded bg-stone-800 hover:bg-bronze-500 hover:text-stone-950 text-xs font-bold text-bronze-400 transition-colors uppercase">
+              В расчет
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-item curb bg-stone-850 rounded-lg border border-stone-700/80 overflow-hidden flex flex-col justify-between border-glow transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-[11px] font-mono uppercase px-2.5 py-1 rounded bg-stone-900 text-bronze-400 border border-stone-700">Дорожное благоустройство</span>
+              <span class="text-xs text-gray-400 font-mono">Арт. ГП-1</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Бордюр гранитный ГП-1</h3>
+            <p class="text-xs text-gray-400 mb-4">Бортовой камень по ГОСТ 6666-81 для отделения проезжей части улиц от тротуаров. С фаской и термообработанной видимой гранью.</p>
+            
+            <div class="space-y-2 py-3 border-y border-stone-800 text-xs font-mono">
+              <div class="flex justify-between text-gray-400">
+                <span>Сечение:</span>
+                <span class="text-gray-200">300 × 150 мм, L=700-1500</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Вес 1 пог. м:</span>
+                <span class="text-gray-200">~140 кг/п.м</span>
+              </div>
+              <div class="flex justify-between text-gray-400">
+                <span>Класс применения:</span>
+                <span class="text-gray-200">Магистрали, проспекты</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-stone-900/80 border-t border-stone-800 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] uppercase text-gray-400 font-mono">За 1 пог. м</div>
+              <div class="text-xl font-bold text-white font-mono">3 900 ₽ <span class="text-xs text-gray-400">/ п.м</span></div>
+            </div>
+            <button onclick="addToCalculatorEstimate(1000, 150, 3900, 'Бордюр ГП-1 300х150')" class="px-4 py-2 rounded bg-stone-800 hover:bg-bronze-500 hover:text-stone-950 text-xs font-bold text-bronze-400 transition-colors uppercase">
+              В расчет
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="finishes" class="py-24 bg-stone-950 border-b border-stone-800 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono tracking-widest text-bronze-400 uppercase">// Заводская обработка</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-2">Визуализатор фактур камня</h2>
+        <p class="text-sm text-gray-400 mt-3">Фактура поверхности определяет не только внешний вид, но и коэффициент сцепления, стойкость к загрязнениям и условия ухода.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-center bg-stone-900/70 p-6 md:p-10 rounded-xl border border-stone-800">
+        
+        <!-- Texture canvas / visual box -->
+        <div class="lg:col-span-6">
+          <div class="relative w-full aspect-video sm:aspect-[4/3] rounded-lg overflow-hidden border border-stone-700 shadow-2xl bg-stone-950 flex items-center justify-center">
+            
+            <div id="textureDisplay" class="w-full h-full relative transition-all duration-500">
+              <!-- Visual simulation of the selected texture -->
+              <div id="textureLayerBg" class="w-full h-full bg-[#15171a] flex items-center justify-center p-8 text-center">
+                <!-- SVG Canvas Texture Generator -->
+                <svg id="textureSvg" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                  <filter id="graniteFilter">
+                    <feTurbulence id="feTurb" type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+                    <feColorMatrix type="matrix" values="0.3 0.3 0.3 0 0  0.3 0.3 0.3 0 0  0.3 0.3 0.3 0 0  0 0 0 1 0"/>
+                  </filter>
+                  <rect width="100%" height="100%" filter="url(#graniteFilter)" fill="#1c2027"/>
+                </svg>
+              </div>
+
+              <!-- Wet effect overlay toggle -->
+              <div id="wetOverlay" class="absolute inset-0 bg-black/40 mix-blend-multiply opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+
+              <!-- Water droplet simulation -->
+              <div class="absolute top-4 right-4 bg-stone-900/80 backdrop-blur-md px-3 py-1.5 rounded text-[11px] font-mono text-gray-300 border border-stone-700 flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                <span id="textureStatusBadge">Термообработка (сухой)</span>
+              </div>
+            </div>
+
+            <!-- Wet stone toggle button -->
+            <button onclick="toggleWetState()" id="wetToggleBtn" class="absolute bottom-4 left-4 z-10 px-3 py-1.5 rounded text-xs font-mono bg-stone-900/90 text-bronze-400 border border-stone-700 hover:border-bronze-400 flex items-center space-x-2 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+              <span id="wetToggleText">Эффект «Мокрый камень»</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Finish selector details -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="selectFinish('thermo')" id="btn-thermo" class="finish-btn p-3.5 rounded border border-bronze-500 bg-stone-800 text-left transition duration-200">
+              <div class="text-xs font-bold text-white uppercase font-mono">1. Термообработка</div>
+              <div class="text-[11px] text-gray-400 mt-1">Огневая шлифовка R12</div>
+            </button>
+            <button onclick="selectFinish('boucharde')" id="btn-boucharde" class="finish-btn p-3.5 rounded border border-stone-700 bg-stone-850 hover:border-stone-600 text-left transition duration-200">
+              <div class="text-xs font-bold text-white uppercase font-mono">2. Бучардирование</div>
+              <div class="text-[11px] text-gray-400 mt-1">Точечный микрорельеф</div>
+            </button>
+            <button onclick="selectFinish('split')" id="btn-split" class="finish-btn p-3.5 rounded border border-stone-700 bg-stone-850 hover:border-stone-600 text-left transition duration-200">
+              <div class="text-xs font-bold text-white uppercase font-mono">3. Колотая (Скала)</div>
+              <div class="text-[11px] text-gray-400 mt-1">Природный скол</div>
+            </button>
+            <button onclick="selectFinish('polished')" id="btn-polished" class="finish-btn p-3.5 rounded border border-stone-700 bg-stone-850 hover:border-stone-600 text-left transition duration-200">
+              <div class="text-xs font-bold text-white uppercase font-mono">4. Лощение / Полировка</div>
+              <div class="text-[11px] text-gray-400 mt-1">Зеркальный черный блеск</div>
+            </button>
+          </div>
+
+          <div id="finishInfoCard" class="bg-stone-950 p-6 rounded-lg border border-stone-800 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="finishTitle" class="text-lg font-bold text-white font-mono">Термообработанная поверхность</h4>
+              <span id="finishFriction" class="text-xs font-mono text-bronze-400 bg-stone-900 px-2.5 py-1 rounded border border-stone-800">
+                Коэфф. трения: 0.74 (Супербезопасно)
+              </span>
+            </div>
+            
+            <p id="finishDesc" class="text-xs text-gray-300 leading-relaxed">
+              Поверхность обрабатывается высокотемпературной газовой струей (до 2500°C). Верхний слой кристаллизуется и скалывается, создавая матовую зернистую противоскользящую текстуру. Не скользит при обледенении и дожде.
+            </p>
+
+            <div class="pt-3 border-t border-stone-850">
+              <span class="text-[11px] uppercase font-mono text-gray-500 block mb-2">Рекомендуемые зоны применения:</span>
+              <div id="finishTags" class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 bg-stone-900 border border-stone-800 rounded text-xs text-gray-300">Городские площади</span>
+                <span class="px-2.5 py-1 bg-stone-900 border border-stone-800 rounded text-xs text-gray-300">Тротуары и переходы</span>
+                <span class="px-2.5 py-1 bg-stone-900 border border-stone-800 rounded text-xs text-gray-300">Пандусы и спуски</span>
+                <span class="px-2.5 py-1 bg-stone-900 border border-stone-800 rounded text-xs text-gray-300">Входные группы</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="calculator" class="py-24 bg-stone-900/90 border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-mono tracking-widest text-bronze-400 uppercase">// Логистический и сметный модуль</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-1">Инженерный калькулятор мощения</h2>
+        <p class="text-sm text-gray-400 mt-2">Расчет веса критически важен при закупке натурального камня — он определяет количество еврофур (20 т) или полувагонов.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Controls Column -->
+        <div class="lg:col-span-7 bg-stone-850 p-6 sm:p-8 rounded-xl border border-stone-700/80 space-y-6">
+          
+          <!-- Step 1: Select Type -->
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-gray-300 mb-3">1. Тип изделия</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="calcType" value="paving_sawed" checked onchange="calculateResults()" class="peer sr-only">
+                <div class="p-3 rounded border border-stone-700 bg-stone-900 text-center peer-checked:border-bronze-500 peer-checked:bg-stone-800 transition">
+                  <div class="text-xs font-bold text-white">Пиленая брусчатка</div>
+                  <div class="text-[10px] text-gray-400 mt-0.5">Термо 100×100 / 200×100</div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="calcType" value="paving_hewn" onchange="calculateResults()" class="peer sr-only">
+                <div class="p-3 rounded border border-stone-700 bg-stone-900 text-center peer-checked:border-bronze-500 peer-checked:bg-stone-800 transition">
+                  <div class="text-xs font-bold text-white">Колотая брусчатка</div>
+                  <div class="text-[10px] text-gray-400 mt-0.5">100×100 скала</div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="calcType" value="slabs" onchange="calculateResults()" class="peer sr-only">
+                <div class="p-3 rounded border border-stone-700 bg-stone-900 text-center peer-checked:border-bronze-500 peer-checked:bg-stone-800 transition">
+                  <div class="text-xs font-bold text-white">Плиты мощения</div>
+                  <div class="text-[10px] text-gray-400 mt-0.5">300×600 / 400×600</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Thickness Selector -->
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <label class="text-xs font-mono uppercase tracking-wider text-gray-300">2. Толщина камня (мм)</label>
+              <span id="thicknessBadge" class="text-xs font-mono text-bronze-400 font-bold bg-stone-900 px-2 py-0.5 rounded border border-stone-700">50 мм (Пешеходные зоны + авто)</span>
+            </div>
+            
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" onclick="setThickness(30)" class="thick-btn py-2.5 rounded text-xs font-mono border border-stone-700 bg-stone-900 hover:border-gray-500 text-gray-200">30 мм</button>
+              <button type="button" onclick="setThickness(50)" class="thick-btn py-2.5 rounded text-xs font-mono border border-bronze-500 bg-stone-800 text-bronze-400 font-bold">50 мм</button>
+              <button type="button" onclick="setThickness(80)" class="thick-btn py-2.5 rounded text-xs font-mono border border-stone-700 bg-stone-900 hover:border-gray-500 text-gray-200">80 мм</button>
+              <button type="button" onclick="setThickness(100)" class="thick-btn py-2.5 rounded text-xs font-mono border border-stone-700 bg-stone-900 hover:border-gray-500 text-gray-200">100 мм</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Area input slider -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-xs font-mono uppercase tracking-wider text-gray-300">3. Площадь мощения (м²)</label>
+              <div class="flex items-center space-x-2">
+                <input type="number" id="areaNumberInput" value="250" min="10" max="10000" step="10" oninput="syncAreaSlider(this.value)" class="w-24 bg-stone-900 border border-stone-700 rounded px-2.5 py-1 text-right text-sm font-mono text-white focus:border-bronze-400 focus:outline-none">
+                <span class="text-xs text-gray-400 font-mono">м²</span>
+              </div>
+            </div>
+            <input type="range" id="areaRangeInput" min="20" max="2000" step="10" value="250" oninput="syncAreaNumber(this.value)" class="w-full">
+            <div class="flex justify-between text-[11px] text-gray-500 font-mono mt-1">
+              <span>20 м² (въезд)</span>
+              <span>500 м² (усадьба)</span>
+              <span>2000+ м² (парк)</span>
+            </div>
+          </div>
+
+          <!-- Step 4: Distance to delivery destination -->
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-gray-300 mb-2">4. Регион поставки</label>
+            <select id="deliveryRegion" onchange="calculateResults()" class="w-full bg-stone-900 border border-stone-700 rounded px-3.5 py-2.5 text-sm text-gray-200 focus:border-bronze-400 focus:outline-none font-mono">
+              <option value="moscow">Москва и Московская область (~980 км)</option>
+              <option value="spb">Санкт-Петербург и ЛО (~420 км)</option>
+              <option value="karelia">Республика Карелия (Самовывоз со склада)</option>
+              <option value="regions">Центральный ФО / Поволжье / Юг</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Result / Estimate Output Card -->
+        <div class="lg:col-span-5 bg-gradient-to-b from-stone-850 to-stone-950 p-6 sm:p-8 rounded-xl border border-bronze-500/40 shadow-2xl space-y-6 relative">
+          
+          <div class="border-b border-stone-800 pb-4">
+            <span class="text-[10px] font-mono tracking-widest text-bronze-400 uppercase">// Предварительная спецификация</span>
+            <h3 class="text-xl font-bold text-white mt-1">Сводный расчет партии</h3>
+          </div>
+
+          <div class="space-y-3 font-mono text-sm">
+            <div class="flex justify-between items-center py-1 border-b border-stone-850">
+              <span class="text-gray-400 text-xs">Объем камня:</span>
+              <span id="resVolume" class="font-bold text-white">12.5 м³</span>
+            </div>
+
+            <div class="flex justify-between items-center py-1 border-b border-stone-850">
+              <span class="text-gray-400 text-xs">Общий вес партии:</span>
+              <span id="resWeight" class="font-bold text-bronze-400 text-base">38.4 т</span>
+            </div>
+
+            <div class="flex justify-between items-center py-1 border-b border-stone-850">
+              <span class="text-gray-400 text-xs">Паллет (европоддоны):</span>
+              <span id="resPallets" class="font-bold text-white">~26 паллет</span>
+            </div>
+
+            <div class="flex justify-between items-center py-1 border-b border-stone-850">
+              <span class="text-gray-400 text-xs">Необходимо еврофур (20т):</span>
+              <span id="resTrucks" class="font-bold text-white">2 фуры</span>
+            </div>
+
+            <div class="flex justify-between items-center py-1 border-b border-stone-850">
+              <span class="text-gray-400 text-xs">Ориентир. логистика:</span>
+              <span id="resDelivery" class="font-bold text-gray-300">~150 000 ₽</span>
+            </div>
+          </div>
+
+          <div class="pt-2 bg-stone-900/90 p-4 rounded-lg border border-stone-800">
+            <div class="text-[11px] text-gray-400 uppercase font-mono">Ориентировочная стоимость материала:</div>
+            <div class="text-2xl sm:text-3xl font-bold text-white font-mono mt-1" id="resCostTotal">1 212 500 ₽</div>
+            <div class="text-[10px] text-gray-400 mt-1 font-mono">* Включая НДС 20% и упаковку на поддоны с термоусадкой.</div>
+          </div>
+
+          <button onclick="openLeadModalWithEstimate()" class="w-full py-3.5 rounded font-bold text-stone-950 bg-gradient-to-r from-bronze-400 to-bronze-500 hover:brightness-110 transition uppercase tracking-wider text-xs shadow-lg">
+            Получить официальное КП с фиксацией цены
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="comparison" class="py-24 bg-stone-950 border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <span class="text-xs font-mono tracking-widest text-bronze-400 uppercase">// Физико-механический паспорт</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-1">Почему именно Габбро-Диабаз?</h2>
+        <p class="text-sm text-gray-400 mt-2">Сравнение ключевых показателей карельского габбро-диабаза с бетонной вибропрессованной плиткой и серым гранитом.</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse border border-stone-800 bg-stone-900/40 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="border-b border-stone-700 bg-stone-900 text-xs font-mono uppercase text-gray-400">
+              <th class="p-4 sm:p-5">Характеристика / Параметр</th>
+              <th class="p-4 sm:p-5 text-bronze-400 font-bold bg-stone-850 border-x border-stone-700">Карельский Габбро-Диабаз</th>
+              <th class="p-4 sm:p-5">Бетонная вибропрессованная</th>
+              <th class="p-4 sm:p-5">Серый гранит (Возрождение)</th>
+            </tr>
+          </thead>
+          <tbody class="text-xs sm:text-sm font-mono divide-y divide-stone-800 text-gray-300">
+            <tr>
+              <td class="p-4 sm:p-5 font-medium text-white">Предел прочности при сжатии</td>
+              <td class="p-4 sm:p-5 bg-stone-850/70 border-x border-stone-700 font-bold text-white">до 310 МПа (Экстремальная)</td>
+              <td class="p-4 sm:p-5 text-gray-400">30–40 МПа</td>
+              <td class="p-4 sm:p-5 text-gray-300">140–180 МПа</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:p-5 font-medium text-white">Водопоглощение (устойчивость к лужам)</td>
+              <td class="p-4 sm:p-5 bg-stone-850/70 border-x border-stone-700 font-bold text-emerald-400">0.05 – 0.08% (Абсолютное)</td>
+              <td class="p-4 sm:p-5 text-rose-400">4.0 – 6.0% (Впитывает воду)</td>
+              <td class="p-4 sm:p-5 text-gray-300">0.25 – 0.35%</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:p-5 font-medium text-white">Морозостойкость (циклы замерзания)</td>
+              <td class="p-4 sm:p-5 bg-stone-850/70 border-x border-stone-700 font-bold text-white">F300 — F400</td>
+              <td class="p-4 sm:p-5 text-gray-400">F150 — F200</td>
+              <td class="p-4 sm:p-5 text-gray-300">F200 — F250</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:p-5 font-medium text-white">Срок без разрушения структуры</td>
+              <td class="p-4 sm:p-5 bg-stone-850/70 border-x border-stone-700 font-bold text-bronze-400">500+ лет</td>
+              <td class="p-4 sm:p-5 text-gray-400">5–10 лет (крошится от солей)</td>
+              <td class="p-4 sm:p-5 text-gray-300">100–150 лет</td>
+            </tr>
+            <tr>
+              <td class="p-4 sm:p-5 font-medium text-white">Устойчивость цвета к ультрафиолету</td>
+              <td class="p-4 sm:p-5 bg-stone-850/70 border-x border-stone-700 font-bold text-white">100% природный черный (не выгорает)</td>
+              <td class="p-4 sm:p-5 text-gray-400">Краситель выгорает за 2-3 года</td>
+              <td class="p-4 sm:p-5 text-gray-300">Стабильный серый</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects" class="py-24 bg-stone-900/40 border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-xs font-mono tracking-widest text-bronze-400 uppercase">// Референс-лист поставок</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Реализованные объекты</h2>
+        </div>
+        <p class="text-xs text-gray-400 max-w-sm mt-3 md:mt-0 font-mono">Более 140 000 м² отгруженного камня для ключевых инфраструктурных и частных проектов РФ.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Project 1 -->
+        <div class="group relative rounded-xl overflow-hidden border border-stone-800 bg-stone-950">
+          <div class="aspect-[4/3] w-full bg-gradient-to-tr from-stone-950 via-stone-800 to-stone-700 relative overflow-hidden">
+            <!-- Architectural Graphic Pattern simulation -->
+            <div class="absolute inset-0 opacity-40 group-hover:scale-105 transition-transform duration-700 stone-noise"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent"></div>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-mono uppercase text-bronze-400 tracking-wider">Частная резиденция &bull; Барвиха Luxury Village</span>
+            <h3 class="text-lg font-bold text-white mt-1">Въездная группа и парковые дорожки</h3>
+            <p class="text-xs text-gray-400 mt-2">Полнопиленая термообработанная брусчатка 200×100×60 мм. Скрытый монтаж ливневых лотков из монолитного диабаза.</p>
+            <div class="mt-4 pt-3 border-t border-stone-850 flex justify-between items-center text-xs font-mono text-gray-400">
+              <span>Объем: 2 400 м²</span>
+              <span class="text-white font-bold">2023 г.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="group relative rounded-xl overflow-hidden border border-stone-800 bg-stone-950">
+          <div class="aspect-[4/3] w-full bg-gradient-to-tr from-stone-900 via-stone-800 to-stone-600 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-40 group-hover:scale-105 transition-transform duration-700 stone-noise"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent"></div>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-mono uppercase text-bronze-400 tracking-wider">Городское благоустройство &bull; Набережная Онежского озера</span>
+            <h3 class="text-lg font-bold text-white mt-1">Променад и гранитный парапет</h3>
+            <p class="text-xs text-gray-400 mt-2">Плиты мощения 600×300×80 мм с бучардированием и колотая брусчатка в сочетании с радиальными ступенями.</p>
+            <div class="mt-4 pt-3 border-t border-stone-850 flex justify-between items-center text-xs font-mono text-gray-400">
+              <span>Объем: 8 900 м²</span>
+              <span class="text-white font-bold">2024 г.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="group relative rounded-xl overflow-hidden border border-stone-800 bg-stone-950">
+          <div class="aspect-[4/3] w-full bg-gradient-to-tr from-stone-950 via-stone-700 to-stone-800 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-40 group-hover:scale-105 transition-transform duration-700 stone-noise"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-transparent"></div>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-mono uppercase text-bronze-400 tracking-wider">Бизнес-центр класс А+ &bull; Москва-Сити</span>
+            <h3 class="text-lg font-bold text-white mt-1">Входная стилобатная часть</h3>
+            <p class="text-xs text-gray-400 mt-2">Калиброванная плита мощения 1200×600×50 мм. Укладка на регулируемые опоры с подогревом основания.</p>
+            <div class="mt-4 pt-3 border-t border-stone-850 flex justify-between items-center text-xs font-mono text-gray-400">
+              <span>Объем: 3 150 м²</span>
+              <span class="text-white font-bold">2025 г.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="py-20 bg-stone-900 relative overflow-hidden border-b border-stone-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-stone-950 border border-bronze-500/40 text-bronze-400 text-xs font-mono mb-6">
+        <span>Бесплатный сервис для архитекторов и заказчиков</span>
+      </div>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+        Закажите фирменный Stone-Box <br>
+        <span class="text-bronze-400">с 4 фактурами карельского диабаза</span>
+      </h2>
+
+      <p class="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto mt-4 leading-relaxed">
+        Мы доставим образцы камня прямо в ваш офис или на объект экспресс-курьером СДЭК за наш счет. Оцените цвет, плотность и тактильные ощущения перед подписанием спецификации.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openSampleModal()" class="w-full sm:w-auto px-8 py-4 rounded font-bold text-stone-950 bg-gradient-to-r from-bronze-400 to-bronze-500 hover:brightness-110 bronze-glow transition uppercase tracking-wider text-xs">
+          Заказать презентационный бокс
+        </button>
+        <a href="tel:+78005553535" class="w-full sm:w-auto px-7 py-4 rounded font-mono text-xs uppercase tracking-wider text-gray-200 bg-stone-950 border border-stone-700 hover:border-gray-500 transition">
+          Консультация главного технолога
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-6 text-xs text-gray-400 font-mono">
+        <span class="flex items-center"><svg class="w-4 h-4 text-emerald-400 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Образцы 100×100 мм</span>
+        <span class="flex items-center"><svg class="w-4 h-4 text-emerald-400 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Паспорт месторождения</span>
+        <span class="flex items-center"><svg class="w-4 h-4 text-emerald-400 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Сертификат радиологии 1 класса</span>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="bg-stone-950 py-16 text-gray-400 border-t border-stone-850 text-xs font-mono">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        
+        <!-- Col 1: About -->
+        <div class="space-y-3">
+          <div class="text-base font-bold text-white font-mono tracking-wider">
+            КАРЕЛ<span class="text-bronze-400">ДИАБАЗ</span>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed font-sans">
+            Добыча и высокоточная камнеобработка карельского габбро-диабаза месторождения «Другорецкое». Поставки ж/д и автотранспортом по всей России.
+          </p>
+          <div class="text-[11px] text-gray-500">
+            ОГРН: 1181001004820 &bull; ИНН: 1001334812
+          </div>
+        </div>
+
+        <!-- Col 2: Production -->
+        <div class="space-y-2">
+          <div class="text-white font-bold uppercase tracking-wider text-xs mb-3">Производство и карьер</div>
+          <div>Республика Карелия, Прионежский р-н, пос. Рыбрека</div>
+          <div class="text-gray-400">Мощность распила: 15 000 м²/месяц</div>
+          <div class="text-gray-400">Собственный ж/д тупик ст. Онежский</div>
+        </div>
+
+        <!-- Col 3: Logistics Hub -->
+        <div class="space-y-2">
+          <div class="text-white font-bold uppercase tracking-wider text-xs mb-3">Склад готовой продукции</div>
+          <div>Московская область, г. Домодедово, Логистическая ул., вл. 7</div>
+          <div class="text-gray-400">Ежедневная отгрузка краном / манипулятором</div>
+          <div class="text-bronze-400">В наличии более 8 000 м² типовых позиций</div>
+        </div>
+
+        <!-- Col 4: Contacts -->
+        <div class="space-y-2">
+          <div class="text-white font-bold uppercase tracking-wider text-xs mb-3">Связь с отделом продаж</div>
+          <div class="text-white text-sm font-bold">8 (800) 707-42-88</div>
+          <div>info@karel-diabaz.ru</div>
+          <div>Пн — Сб: 08:00 – 20:00 (МСК)</div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-stone-850 flex flex-col sm:flex-row justify-between items-center text-gray-500 gap-4">
+        <div>&copy; 2026 Завод «КАРЕЛДИАБАЗ». Вся продукция сертифицирована по ГОСТ 32018-2012.</div>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-gray-300 transition">Политика конфиденциальности</a>
+          <a href="#" class="hover:text-gray-300 transition">Протоколы испытаний камня</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="sampleModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-stone-900 border border-stone-700 rounded-xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+      
+      <!-- Close button -->
+      <button onclick="closeSampleModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-6">
+        <span class="text-xs font-mono text-bronze-400 uppercase tracking-widest">// Прямой запрос на завод</span>
+        <h3 id="modalHeaderTitle" class="text-2xl font-bold text-white mt-1">Заказ бокса с образцами</h3>
+        <p class="text-xs text-gray-400 mt-1.5" id="modalHeaderSub">Бесплатная доставка курьером комплекта из 4 фактур камня и паспорта качества.</p>
+      </div>
+
+      <form id="leadForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase text-gray-300 mb-1">Ваше имя / Компания</label>
+          <input type="text" required placeholder="ООО МонолитСтрой или Андрей" class="w-full bg-stone-950 border border-stone-700 rounded px-3 py-2 text-sm text-white focus:border-bronze-400 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-gray-300 mb-1">Телефон для согласования доставки</label>
+          <input type="tel" required placeholder="+7 (999) 000-00-00" class="w-full bg-stone-950 border border-stone-700 rounded px-3 py-2 text-sm text-white focus:border-bronze-400 focus:outline-none font-mono">
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-gray-300 mb-1">Город и адрес доставки</label>
+          <input type="text" required placeholder="г. Москва, ул. Арбат, 10" class="w-full bg-stone-950 border border-stone-700 rounded px-3 py-2 text-sm text-white focus:border-bronze-400 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase text-gray-300 mb-1">Комментарий к заявке (объем, формат)</label>
+          <textarea id="modalCommentInput" rows="2" placeholder="Интересует плита 600х300х50 мм около 300 м2..." class="w-full bg-stone-950 border border-stone-700 rounded px-3 py-2 text-xs text-white focus:border-bronze-400 focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded font-bold text-stone-950 bg-bronze-500 hover:bg-bronze-400 transition uppercase tracking-wider text-xs">
+          Отправить заявку
+        </button>
+
+        <p class="text-[10px] text-gray-500 text-center font-mono">
+          Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+        </p>
+      </form>
+
+      <!-- Success message container inside modal -->
+      <div id="modalSuccess" class="hidden text-center py-8 space-y-3">
+        <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h4 class="text-xl font-bold text-white">Заявка успешно принята!</h4>
+        <p class="text-xs text-gray-300 max-w-xs mx-auto">Инженер отдела логистики свяжется с вами в течение 15 минут для подтверждения трек-номера отправки.</p>
+        <button onclick="closeSampleModal()" class="px-6 py-2 rounded bg-stone-800 text-xs font-mono text-bronze-400 hover:bg-stone-700">Закрыть окно</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Notification Toast message -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-32 transition-transform duration-300 bg-stone-900 border border-bronze-500/60 p-4 rounded-lg shadow-2xl flex items-center space-x-3 text-xs font-mono text-white">
+    <span class="w-2 h-2 rounded-full bg-bronze-400"></span>
+    <span id="toastMsg">Товар добавлен в расчет сметы</span>
+  </div>
+
+  <script>
+    // State storage
+    let selectedThickness = 50;
+    let selectedArea = 250;
+    let isWetMode = false;
+    let currentFinishKey = 'thermo';
+
+    // Finish definition data
+    const finishesData = {
+      thermo: {
+        title: "Термообработанная поверхность",
+        friction: "Коэфф. трения: 0.74 (Супербезопасно)",
+        desc: "Поверхность обрабатывается высокотемпературной газовой струей (до 2500°C). Верхний слой кристаллизуется и скалывается, создавая матовую зернистую противоскользящую текстуру. Не скользит при обледенении и дожде.",
+        badge: "Термообработка",
+        tags: ["Городские площади", "Тротуары и переходы", "Пандусы и спуски", "Входные группы"],
+        svgFreq: 0.85
+      },
+      boucharde: {
+        title: "Бучардированная поверхность",
+        friction: "Коэфф. трения: 0.81 (Грубый рельеф)",
+        desc: "Обработка твердосплавными звездочками бучарды. Создает равномерную точечную шероховатость глубиной 1-3 мм. Рекомендуется для наружных ступеней и участков с крутым уклоном.",
+        badge: "Бучардирование",
+        tags: ["Ступени и лестницы", "Зоны торможения", "Полосы безопасности", "Набережные"],
+        svgFreq: 0.5
+      },
+      split: {
+        title: "Колотая фактура (Скала)",
+        friction: "Коэфф. трения: 0.90 (Природный скол)",
+        desc: "Формируется механическим расколом каменных блоков на гидравлических прессах. Повторяет неповторимый старинный рельеф мостовых 19 века с природным перепадом высот.",
+        badge: "Колотый рельеф",
+        tags: ["Исторические центры", "Ландшафтный дизайн", "Пешеходные улочки", "Винные погреба"],
+        svgFreq: 0.25
+      },
+      polished: {
+        title: "Лощеная / Полированная фактура",
+        friction: "Коэфф. трения: 0.45 (Интерьерная)",
+        desc: "Многоступенчатая алмазная полировка до глубокого смоляно-черного цвета с зеркальным или бархатистым отражением. Применяется для цоколей, бордюров, фонтанов и интерьерных холлов.",
+        badge: "Полировка зеркальная",
+        tags: ["Цоколи зданий", "Парапеты фонтанов", "Облицовка каминов", "Интерьерные холлы"],
+        svgFreq: 0.05
+      }
+    };
+
+    // Filter Catalog items
+    function filterProducts(category) {
+      const items = document.querySelectorAll('.product-item');
+      const tabs = document.querySelectorAll('.catalog-tab');
+
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-bronze-500', 'text-stone-950');
+        tab.classList.add('bg-stone-800', 'text-gray-300');
+      });
+
+      // Style active button
+      event.target.classList.remove('bg-stone-800', 'text-gray-300');
+      event.target.classList.add('bg-bronze-500', 'text-stone-950');
+
+      items.forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Finish Switcher
+    function selectFinish(key) {
+      currentFinishKey = key;
+      const data = finishesData[key];
+
+      // Reset button styles
+      document.querySelectorAll('.finish-btn').forEach(btn => {
+        btn.classList.remove('border-bronze-500', 'bg-stone-800');
+        btn.classList.add('border-stone-700', 'bg-stone-850');
+      });
+
+      const activeBtn = document.getElementById(`btn-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-stone-700', 'bg-stone-850');
+        activeBtn.classList.add('border-bronze-500', 'bg-stone-800');
+      }
+
+      // Update text card
+      document.getElementById('finishTitle').innerText = data.title;
+      document.getElementById('finishFriction').innerText = data.friction;
+      document.getElementById('finishDesc').innerText = data.desc;
+      
+      const statusSuffix = isWetMode ? ' (мокрый камень)' : ' (сухой)';
+      document.getElementById('textureStatusBadge').innerText = data.badge + statusSuffix;
+
+      const tagsContainer = document.getElementById('finishTags');
+      tagsContainer.innerHTML = '';
+      data.tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'px-2.5 py-1 bg-stone-900 border border-stone-800 rounded text-xs text-gray-300';
+        span.innerText = tag;
+        tagsContainer.appendChild(span);
+      });
+
+      // Update SVG turbulence filter frequency
+      const feTurb = document.getElementById('feTurb');
+      if (feTurb) {
+        feTurb.setAttribute('baseFrequency', data.svgFreq);
+      }
+    }
+
+    // Toggle wet look on stone preview
+    function toggleWetState() {
+      isWetMode = !isWetMode;
+      const wetOverlay = document.getElementById('wetOverlay');
+      const wetBtn = document.getElementById('wetToggleBtn');
+      const statusBadge = document.getElementById('textureStatusBadge');
+
+      if (isWetMode) {
+        wetOverlay.classList.remove('opacity-0');
+        wetOverlay.classList.add('opacity-80');
+        wetBtn.classList.add('bg-bronze-500', 'text-stone-950', 'font-bold');
+        wetBtn.classList.remove('bg-stone-900/90', 'text-bronze-400');
+        statusBadge.innerText = finishesData[currentFinishKey].badge + ' (мокрый)';
+      } else {
+        wetOverlay.classList.remove('opacity-80');
+        wetOverlay.classList.add('opacity-0');
+        wetBtn.classList.remove('bg-bronze-500', 'text-stone-950', 'font-bold');
+        wetBtn.classList.add('bg-stone-900/90', 'text-bronze-400');
+        statusBadge.innerText = finishesData[currentFinishKey].badge + ' (сухой)';
+      }
+    }
+
+    // Calculator sync
+    function syncAreaSlider(val) {
+      selectedArea = parseInt(val) || 0;
+      document.getElementById('areaRangeInput').value = selectedArea;
+      calculateResults();
+    }
+
+    function syncAreaNumber(val) {
+      selectedArea = parseInt(val) || 0;
+      document.getElementById('areaNumberInput').value = selectedArea;
+      calculateResults();
+    }
+
+    function setThickness(thick) {
+      selectedThickness = thick;
+      document.querySelectorAll('.thick-btn').forEach(btn => {
+        btn.classList.remove('border-bronze-500', 'bg-stone-800', 'text-bronze-400', 'font-bold');
+        btn.classList.add('border-stone-700', 'bg-stone-900', 'text-gray-200');
+      });
+      event.target.classList.remove('border-stone-700', 'bg-stone-900', 'text-gray-200');
+      event.target.classList.add('border-bronze-500', 'bg-stone-800', 'text-bronze-400', 'font-bold');
+
+      let badgeText = `${thick} мм`;
+      if (thick === 30) badgeText += " (Пешеходные аллеи)";
+      if (thick === 50) badgeText += " (Пешеходные зоны + легковые авто)";
+      if (thick === 80) badgeText += " (Интенсивное движение и парковки)";
+      if (thick === 100) badgeText += " (Грузовой транспорт и фуры)";
+      document.getElementById('thicknessBadge').innerText = badgeText;
+
+      calculateResults();
+    }
+
+    function calculateResults() {
+      // Density of Karelian gabbro-diabase is ~3070 kg/m3
+      const density = 3070;
+      const thicknessMeters = selectedThickness / 1000;
+      const volumeM3 = selectedArea * thicknessMeters;
+      
+      // Weight in metric tons (with ~4% pallet & packaging margin)
+      const rawWeightKg = volumeM3 * density;
+      const totalWeightTons = (rawWeightKg * 1.04) / 1000;
+
+      // Estimate base price per m2 depending on thickness & type
+      const type = document.querySelector('input[name="calcType"]:checked').value;
+      let basePriceM2 = 4850;
+
+      if (type === 'paving_hewn') {
+        basePriceM2 = 3450;
+      } else if (type === 'slabs') {
+        basePriceM2 = 6200;
+      }
+
+      // Add thickness factor
+      if (selectedThickness === 30) basePriceM2 *= 0.8;
+      if (selectedThickness === 80) basePriceM2 *= 1.35;
+      if (selectedThickness === 100) basePriceM2 *= 1.6;
+
+      const materialCost = selectedArea * basePriceM2;
+
+      // Trucks calculation (standard payload 20 tons)
+      const trucksNeeded = Math.ceil(totalWeightTons / 20);
+      const palletsCount = Math.ceil(selectedArea / (selectedThickness === 100 ? 6 : (selectedThickness === 80 ? 8 : 12)));
+
+      // Estimate delivery cost based on region and trucks
+      const region = document.getElementById('deliveryRegion').value;
+      let deliveryPerTruck = 75000; // default Moscow
+      if (region === 'spb') deliveryPerTruck = 45000;
+      if (region === 'karelia') deliveryPerTruck = 18000;
+      if (region === 'regions') deliveryPerTruck = 110000;
+
+      const totalDelivery = trucksNeeded * deliveryPerTruck;
+
+      // Display results in DOM
+      document.getElementById('resVolume').innerText = `${volumeM3.toFixed(1)} м³`;
+      document.getElementById('resWeight').innerText = `${totalWeightTons.toFixed(1)} т`;
+      document.getElementById('resPallets').innerText = `~${palletsCount} паллет`;
+      document.getElementById('resTrucks').innerText = `${trucksNeeded} ${trucksNeeded === 1 ? 'фура' : (trucksNeeded > 4 ? 'фур' : 'фуры')}`;
+      document.getElementById('resDelivery').innerText = `~${totalDelivery.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('resCostTotal').innerText = `${Math.round(materialCost).toLocaleString('ru-RU')} ₽`;
+    }
+
+    // Quick add to calculator from catalog cards
+    function addToCalculatorEstimate(width, thickness, price, name) {
+      setThickness(thickness);
+      showToast(`Параметры «${name}» применены в калькуляторе`);
+      
+      const calcElem = document.getElementById('calculator');
+      if (calcElem) {
+        calcElem.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = message;
+      toast.classList.remove('translate-y-32');
+      setTimeout(() => {
+        toast.classList.add('translate-y-32');
+      }, 3500);
+    }
+
+    // Modals
+    function openSampleModal() {
+      document.getElementById('modalHeaderTitle').innerText = "Заказ бокса с образцами";
+      document.getElementById('modalHeaderSub').innerText = "Бесплатная доставка курьером комплекта из 4 фактур камня и паспорта качества.";
+      document.getElementById('leadForm').classList.remove('hidden');
+      document.getElementById('modalSuccess').classList.add('hidden');
+      document.getElementById('sampleModal').classList.remove('hidden');
+    }
+
+    function openLeadModalWithEstimate() {
+      openSampleModal();
+      document.getElementById('modalHeaderTitle').innerText = "Запрос сметы и спецификации";
+      document.getElementById('modalHeaderSub').innerText = "Фиксация цены завода на 30 дней и расчет точной даты отгрузки.";
+      const weight = document.getElementById('resWeight').innerText;
+      const area = selectedArea;
+      const thick = selectedThickness;
+      document.getElementById('modalCommentInput').value = `Расчет мощения: площадь ${area} м², толщина ${thick} мм, общий вес ${weight}. Прошу подготовить счет и договор.`;
+    }
+
+    function closeSampleModal() {
+      document.getElementById('sampleModal').classList.add('hidden');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('leadForm').classList.add('hidden');
+      document.getElementById('modalSuccess').classList.remove('hidden');
+    }
+
+    // Initial run
+    window.onload = function() {
+      calculateResults();
+    };
+  </script>
+</body>
+</html>

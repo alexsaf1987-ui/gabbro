@@ -1,0 +1,43 @@
+# syntax=docker/dockerfile:1
+# Prod-образ (D-002): frontend собирается в статику, её отдаёт Go-сервер. Один контейнер.
+
+# 1) Сборка frontend
+FROM node:24-alpine AS frontend
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+# D-048: ID счётчика Яндекс.Метрики подставляется в статику при сборке (build-arg из
+# docker-compose.prod.yml). Пустое значение = аналитика выключена. Объявлен ПОСЛЕ COPY,
+# чтобы смена ID не инвалидировала слой с исходниками и `npm ci`.
+ARG VITE_YM_COUNTER_ID=""
+ENV VITE_YM_COUNTER_ID=$VITE_YM_COUNTER_ID
+# D-050 (Этап 28): демо-профиль сборки. Пусто = обычный сайт; `moscow` = временный
+# демо-вид «Москва» («₽», тексты, баннер, noindex). Значение задаётся build-arg'ом.
+ARG VITE_DEMO_PROFILE=""
+ENV VITE_DEMO_PROFILE=$VITE_DEMO_PROFILE
+# D-050: URL локального справочника адресов в сборке (пусто = /data/settlements-by.json).
+ARG VITE_SETTLEMENTS_URL=""
+ENV VITE_SETTLEMENTS_URL=$VITE_SETTLEMENTS_URL
+RUN npm run build
+
+# 2) Сборка backend
+FROM golang:1.27-alpine AS backend
+WORKDIR /app/backend
+COPY backend/go.* ./
+RUN go mod download
+COPY backend/ ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+
+# 3) Runtime
+FROM alpine:3.22
+RUN adduser -D -u 10001 app
+WORKDIR /app
+COPY --from=backend /out/server ./server
+COPY --from=frontend /app/frontend/dist ./public
+USER app
+ENV APP_ENV=production \
+    SERVER_PORT=8080 \
+    STATIC_DIR=/app/public
+EXPOSE 8080
+ENTRYPOINT ["./server"]

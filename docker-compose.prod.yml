@@ -1,0 +1,107 @@
+name: gabbro-prod
+
+# Прод-стек (TASK-121, D-022): nginx (reverse proxy, TLS, лимиты) + backend со встроенной
+# статикой (D-002) + postgres. Всего 3 контейнера; наружу смотрят только порты nginx (80/443),
+# Go напрямую снаружи недоступен.
+# Запуск на VPS: docker compose -f docker-compose.prod.yml up -d --build
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gabbro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gabbro}
+      POSTGRES_DB: ${POSTGRES_DB:-gabbro}
+    ports:
+      # Только loopback: миграции/seed/псql с dev-машины через SSH-туннель (DEPLOY.md).
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: always
+    mem_limit: 320m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+      args:
+        # D-048: ID счётчика Яндекс.Метрики попадает в сборку статики (пусто = аналитика выключена).
+        # Значение задаётся при сборке на dev-машине (deploy.sh передаёт его же), а не в .env сервера:
+        # статика запекается в образ, менять значение после сборки нельзя (D-002).
+        VITE_YM_COUNTER_ID: ${VITE_YM_COUNTER_ID:-}
+        # D-050 (Этап 28): демо-профиль «Москва» и URL справочника адресов — пусто = обычный сайт.
+        VITE_DEMO_PROFILE: ${VITE_DEMO_PROFILE:-}
+        VITE_SETTLEMENTS_URL: ${VITE_SETTLEMENTS_URL:-}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: production
+      SERVER_PORT: "8080"
+      DATABASE_URL: postgres://${POSTGRES_USER:-gabbro}:${POSTGRES_PASSWORD:-gabbro}@postgres:5432/${POSTGRES_DB:-gabbro}?sslmode=disable
+      STATIC_DIR: /app/public
+      UPLOADS_DIR: /app/uploads
+    volumes:
+      # Загруженные изображения (товары/отзывы) — вне контейнера, переживают пересоздание (§32, D-018).
+      - uploads:/app/uploads
+    # Публикация :80 наружу убрана (TASK-121): наружу смотрит только nginx,
+    # backend доступен по имени сервиса на внутренней compose-сети.
+    expose:
+      - "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: always
+    mem_limit: 448m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  nginx:
+    # Reverse proxy перед backend: TLS-терминация (самоподписанный сертификат для LAN),
+    # глобальные limit_req/limit_conn, client_max_body_size, X-Forwarded-* (TASK-121, D-022).
+    image: nginx:1.27-alpine
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # ./nginx.conf — docker/nginx.conf из репозитория (копируется deploy.sh на VPS).
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      # Сертификаты генерируются на VPS (openssl, DEPLOY.md) — ключ только на сервере.
+      - /opt/gabbro/certs:/etc/nginx/certs:ro
+    restart: always
+    # 512m (было 64m→128m→256m): при пике 2000+ одновременных TLS-соединений
+    # реальное потребление nginx достигло 253MB (буферы соединений) — воркеры
+    # падали по OOM; найдено нагрузочным тестом TASK-121, 2026-09-15.
+    mem_limit: 512m
+    # ulimit nofile на хосте = 1024 → у nginx заканчивались FD при ~500–1000 соединениях
+    # (socket() failed: No file descriptors available → 500) — найденный потолок ёмкости.
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  pgdata:
+  # uploads: владелец тома выравнивается на 10001:10001 шагом deploy.sh (TASK-112);
+  # иначе backend (USER app, uid 10001) не может создать products/ и reviews/.
+  uploads:

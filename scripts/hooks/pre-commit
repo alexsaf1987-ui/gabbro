@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# pre-commit (D-027) — не даёт закоммитить нарушение инструкций проекта.
+# Быстрые проверки (bash/grep/sed/awk — работают и в Git Bash, и в WSL).
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+fail() { echo "pre-commit: FAIL — $*" >&2; exit 1; }
+
+# 1) master — только через merge (release-ветка). Прямой коммит запрещён.
+branch=$(git rev-parse --abbrev-ref HEAD)
+gitdir=$(git rev-parse --git-dir)
+if [ "$branch" = "master" ] && [ ! -f "$gitdir/MERGE_HEAD" ] && [ "${ALLOW_MASTER_COMMIT:-0}" != "1" ]; then
+  fail "прямой коммит в master запрещён (master — только через merge ветки). Обход: ALLOW_MASTER_COMMIT=1"
+fi
+
+# 2) секреты: запрет коммита .env (даже через git add -f).
+if git diff --cached --name-only | grep -qE '(^|/)\.env$'; then
+  fail "в коммит попал .env (секреты). Уберите из индекса: git restore --staged .env"
+fi
+
+# 3) консистентность документов/плана и обязательные security-позиции (§27).
+bash scripts/docs-check.sh   || fail "docs-check не прошёл"
+bash scripts/plan-check.sh   || fail "plan-check не прошёл"
+bash scripts/security-check.sh || fail "security-check не прошёл"
+
+# 4) gofmt — если есть gofmt и изменены .go
+if command -v gofmt >/dev/null 2>&1 && git diff --cached --name-only | grep -qE '\.go$'; then
+  out=$(gofmt -l backend/cmd backend/internal || true)
+  if [ -n "$out" ]; then
+    echo "pre-commit: FAIL — gofmt не отформатировано:" >&2
+    echo "$out" >&2
+    exit 1
+  fi
+fi
+
+echo "pre-commit: OK (master-guard, .env, docs-check, plan-check, security-check, gofmt)"

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# commit-msg (D-027) — каждое сообщение трассируемо.
+# Требуется ссылка на TASK-NNN, «Этап N» или D-0NN, либо служебный префикс merge/revert/fixup/squash.
+set -euo pipefail
+msg_file="${1:?commit-msg: нужен путь к файлу сообщения}"
+first=$(head -n1 "$msg_file")
+
+if [ "${ALLOW_ANY_MSG:-0}" = "1" ]; then
+  exit 0
+fi
+
+if printf '%s' "$first" | grep -qE 'TASK-[0-9]{3}|Этап [0-9]+|D-[0-9]{3}|^Merge |^Revert |^fixup!|^squash!'; then
+  exit 0
+fi
+
+cat >&2 <<'EOF'
+commit-msg: FAIL — сообщение должно ссылаться на TASK-NNN / «Этап N» / D-0NN,
+            либо начинаться с Merge / Revert / fixup! / squash!.
+  пример: TASK-125: единые кнопки и ссылки
+  обход:  ALLOW_ANY_MSG=1 git commit ...
+EOF
+exit 1
